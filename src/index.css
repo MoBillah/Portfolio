@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #09090b;
+  --bg-subtle: #111114;
+  --surface: rgba(24, 24, 27, 0.55);
+  --border: rgba(63, 63, 70, 0.45);
+  --ink: #fafafa;
+  --ink-muted: #a1a1aa;
+  --accent: #4f46e5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.glass-card {
+  background: rgba(24, 24, 27, 0.48);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(63, 63, 70, 0.4);
+}
+
+@keyframes floatOrb1 {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-16px) translateX(10px) scale(1.06);
+  }
+}
+
+@keyframes floatOrb2 {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+  }
+  50% {
+    transform: translateY(14px) translateX(-12px) scale(0.95);
+  }
+}
+
+@keyframes gridMove {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 30px 30px;
+  }
+}
+
+.orb-float-1 {
+  animation: floatOrb1 6s ease-in-out infinite;
+}
+
+.orb-float-2 {
+  animation: floatOrb2 7.5s ease-in-out infinite;
+}
+
+.footer-grid-bg {
+  background-image: radial-gradient(circle, rgba(99, 102, 241, 0.65) 1px, transparent 1px);
+  background-size: 30px 30px;
+  animation: gridMove 10s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orb-float-1,
+  .orb-float-2,
+  .footer-grid-bg {
+    animation: none;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible;
+  }
+  #printable-resume {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    background: #ffffff !important;
+    color: #09090b !important;
+    box-shadow: none;
+    border: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
